@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Аня Герасимова и Андрей Таюшев | Концерт в Саратове 14 апреля</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #9b59b6;
+            --dark-color: #1e2a3a;
+            --light-color: #f5f3f0;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            color: #2c3e2f;
+            background-color: #fefaf5;
+        }
+        
+        /* Герой: фото Умки на всю ширину */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.6)), url('https://i.ibb.co/5Xz6K2c2/2025-09-19-23-52-50.png.png') no-repeat center center;
+            background-size: cover;
+            padding: 140px 0 130px;
+            color: white;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            .hero-section {
+                padding: 100px 0 90px;
+            }
+        }
+        
+        .date-badge {
+            font-size: 1.3rem;
+            background-color: var(--primary-color);
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-weight: 500;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 2.1rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .performer-img {
+            border-radius: 20px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .music-player {
+            background-color: white;
+            border-radius: 28px;
+            padding: 28px 25px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(142,68,173,0.15);
+        }
+        
+        .track-list {
+            max-height: 420px;
+            overflow-y: auto;
+            border-radius: 16px;
+        }
+        
+        .track-item {
+            padding: 12px 18px;
+            border-bottom: 1px solid #ede7f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            border-radius: 12px;
+            margin: 2px 0;
+        }
+        
+        .track-item:hover {
+            background-color: rgba(142, 68, 173, 0.1);
+            transform: translateX(4px);
+        }
+        
+        .track-item.active {
+            background-color: rgba(142, 68, 173, 0.2);
+            font-weight: bold;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .poem-card {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #f0e4f7;
+            overflow: hidden;
+        }
+        
+        .poem-header {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            background: #fef9ff;
+            transition: background 0.2s;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid var(--primary-color);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .poem-header:hover {
+            background: #f6edfe;
+        }
+        
+        .poem-header i {
+            transition: transform 0.3s;
+            color: var(--primary-color);
+        }
+        
+        .poem-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+            background: #fefcf8;
+        }
+        
+        .poem-content-inner {
+            padding: 1.2rem 1.8rem 1.6rem;
+            white-space: pre-line;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c3e2f;
+            font-size: 0.95rem;
+            border-top: 1px dashed #e2d4ec;
+        }
+        
+        .poem-card.active-poem .poem-content {
+            max-height: 1200px;
+        }
+        
+        .poem-card.active-poem .poem-header i {
+            transform: rotate(180deg);
+        }
+        
+        .venue-map {
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            height: 300px;
+            width: 100%;
+            border: none;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: #ddd;
+            padding: 45px 0 25px;
+            border-top: 1px solid #2c3e50;
+        }
+        
+        .logo-text {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #c39bd3, #8e44ad);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        
+        .atmosphere-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #2c3e50;
+            font-style: italic;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Кружок Таюшева в разделе "О вечере" */
+        .tayushev-circle-about {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-image: url('https://raw.githubusercontent.com/sana64/umka-v-saratove/main/t.png');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            border: 4px solid white;
+            margin: 0 auto 20px auto;
+        }
+        
+        @media (max-width: 768px) {
+            .tayushev-circle-about {
+                width: 150px;
+                height: 150px;
+            }
+            .atmosphere-text {
+                font-size: 1.1rem;
+            }
+        }
+        
+        .contact-links-footer {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        
+        .contact-links-footer a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+        }
+        
+        .contact-links-footer a:hover {
+            color: var(--secondary-color);
+        }
+        
+        h5 {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand logo-text" href="#">УМКА + ТАЮШЕВ</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">О вечере</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#music">Музыка</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#poetry">Стихи</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#location">Место</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой: фото Умки -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title display-1 fw-bold mb-3">Аня Герасимова<br>и Андрей Таюшев</h1>
+            <div class="mb-3 fs-3 fw-semibold" style="letter-spacing: 1px;">(пение и чтение)</div>
+            <div class="date-badge d-inline-block mb-4 mt-2">
+                14 апреля в 18:00
+            </div>
+        </div>
+    </section>
+
+    <!-- О вечере (с кружочком Таюшева) -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <h2 class="section-title">О вечере</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="tayushev-circle-about"></div>
+                    <div class="atmosphere-text mt-4">
+                        Атмосфера доверия, глубины и абсолютной искренности. Тишина, в которой слышно каждое слово. Здесь не играют роли — здесь живут.
+                    </div>
+                    <div class="mt-5 p-3 bg-light rounded-4 text-center">
+                        <div class="d-flex justify-content-center align-items-center flex-wrap gap-4">
+                            <div>
+                                <i class="bi bi-calendar-event me-2" style="font-size: 1.4rem; color: var(--primary-color);"></i>
+                                <strong>14 апреля 2026</strong> / 18:00
+                            </div>
+                            <div>
+                                <i class="bi bi-geo-alt me-2" style="font-size: 1.4rem; color: var(--primary-color);"></i>
+                                <strong>Пробка</strong>, Гоголя 55 · Вход свободный
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Музыкальный раздел -->
+    <section id="music" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Музыка</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="music-player">
+                        <div class="text-center mb-3">
+                            <h4 id="now-playing" class="fw-bold">Выберите трек</h4>
+                            <audio id="audio-player" controls class="w-100 mt-2 rounded-4"></audio>
+                        </div>
+                        <div class="track-list mt-3">
+                            <div class="track-item" data-src="https://umka.ru/mpeg/Zanachka/track2.mp3">поздно пить таблетки</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/Zanachka/track6.mp3">никому не принадлежишь</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/NS/06.mp3">трепеща и одиноко</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/BezB/1/Ymka-Track04.mp3">братишка Фрэнк</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/Kino/kino04.mp3">звуки в твоей голове</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/Zoo/zoo-09.mp3">джанки</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/WS/track01.mp3">всё идёт своим чередом</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/Old/1-11.mp3">калифорния</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/UBator/1/track_09.mp3">я ненавижу девочек</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/UBator/2/track_06.mp3">по любви</div>
+                            <div class="track-item" data-src="https://umka.ru/mpeg/Ray/ray_06.mp3">свобода вышла боком</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Раздел: Стихи Таюшева -->
+    <section id="poetry" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Стихи</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="poetry-list">
+                        <!-- 1 -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>Летят перелётные гуси</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    Летят перелётные гуси<br>
+                                    под ветра октябрьского вой<br>
+                                    над всей проосененной Русью<br>
+                                    над Вологдой, Псковом, Москвой<br><br>
+                                    Их видят Великие Луки<br>
+                                    в Тарусе им машет вослед<br>
+                                    Маруся-бабуся и внуки<br>
+                                    Маруси той — бабка и дед<br><br>
+                                    летит с ними ангел гусиный<br>
+                                    и оберегает их строй<br>
+                                    Все связаны целью единой<br>
+                                    все спаяны общей судьбой<br><br>
+                                    Как будто осенние стрелы<br>
+                                    из множества луков зимы<br>
+                                    летят и летят за пределы<br>
+                                    в которых останемся мы
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2 -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>Кому зима — зима и что-то там чего-то</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    Кому зима — зима и что-то там чего-то<br>
+                                    свой хохот заменив на тихое «хо-хо»<br>
+                                    сижу в болоте я и мне сбежать охота<br>
+                                    от этих мёрзлых мхов — до третьих петухов<br><br>
+                                    прошу немного: горсть мороженой морошки<br>
+                                    дорожный шест, свечу и спичек коробок<br>
+                                    и я сквозь зимний лес отправлюсь по дорожке<br>
+                                    куда нибудь «туда», своих не чуя ног<br><br>
+                                    чем дальше — меньше тем — хандры, дорожной жижи<br>
+                                    немножечко теплей от спичек и ходьбы<br>
+                                    немножечко светлей — поскольку к звёздам ближе<br>
+                                    и нет другой зимы. И нет другой судьбы
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 3 -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>Я сейчас в совершенно разобранном виде</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    Я сейчас в совершенно разобранном виде<br>
+                                    как в запое — вот только не пью<br>
+                                    всё тоскую о чём-то, как некий овидий<br>
+                                    в вологодском бездонном краю<br>
+                                    не второго не надо, ни третьего рима<br>
+                                    ну а первый — и чужд, и далёк<br>
+                                    «Жизнь! Куда и откуда!» — «Ступай себе мимо, —<br>
+                                    отвечает она, — паренёк»<br>
+                                    равнодушна, презрительна, даже и бровью<br>
+                                    поглядев на меня не ведёт<br>
+                                    и в арбе диковатой, скрипящей, воловьей<br>
+                                    отъезжает от наших широт<br>
+                                    жаль, не волк я по крови — завыл на луну бы<br>
+                                    вставил голос бы свой в общий вой<br>
+                                    из под жаркой смирительной заячьей шубы<br>
+                                    что накрыла весь мир с головой
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 4 -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>из пункта «а» до далёкого «б»</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    из пункта «а» до далёкого «б»<br>
+                                    едет Овидий в воловьей упряжке<br>
+                                    горько вздыхает в арбе о судьбе<br>
+                                    всё повторяя: «грехи мои тяжкие<br>
+                                    вот привелось мне стать жертвой интриг<br>
+                                    надвое жизнь моя нынче расколота<br>
+                                    сколько бы я ещё выпустил книг<br>
+                                    каждое слово в них чистое золото<br>
+                                    было бы — дальше — пиши не пиши<br>
+                                    меж солдатнёй и шальными матросами<br>
+                                    кто тут прочтёт мои вирши в глуши?! —<br>
+                                    жадные скифы с очами раскосыми»?<br>
+                                    О. заблудился в чужих голосах<br>
+                                    бредя в дороге о Риме любимом<br>
+                                    Вечер. Сломалась арба. В небесах —<br>
+                                    крупные звёзды. А степь пахнет дымом<br>
+                                    Как себе саван ты сам ни готовь<br>
+                                    как ни давись от обиды ты — всё же<br>
+                                    ночью стихи возвращаются вновь<br>
+                                    Рим с них сползает, как старая кожа
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 5 -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>О, как неустойчива жизнь и погода!</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    О, как неустойчива жизнь и погода!<br>
+                                    Вот только дожить бы до Нового Года.<br>
+                                    Как скверно кончается год!<br>
+                                    И страшно чего-то и тошно чего-то,<br>
+                                    Как будто кругом — то туман и болото,<br>
+                                    То — вьюга, мороз, гололёд.<br>
+                                    Синица вскочила на ветку рябины<br>
+                                    И щиплет багровую нить.<br>
+                                    Зима начинается и будет длинной —<br>
+                                    Пока доживёшь до второй половины! —<br>
+                                    Успеешь свихнуться сто раз без причины,<br>
+                                    Сто раз умереть и ожить.<br>
+                                    И потом покрыться, и кануть в забвении,<br>
+                                    Отчаяться и убедиться в везении<br>
+                                    Своём, потерять и найти.<br>
+                                    Зима будет длинной, зима будет лютой,<br>
+                                    Удушливой, мрачной, и снежной, и смутной,<br>
+                                    И с радостью в сердце, и с болью в груди.<br>
+                                    Ну, в общем, вставай и иди.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 6 -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>На склоне лет, да и всего на склоне</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    На склоне лет, да и всего на склоне<br>
+                                    я словно позабыл, как сладко спать в вагоне<br>
+                                    Бежит вагон покачиваясь в такт<br>
+                                    но что-то всё равно не так, не так<br>
+                                    Ворочался, кряхтел, гонял чаи<br>
+                                    и думал о.. — молчи, в себе таи<br>
+                                    о чём там думал ты в пространстве ночи<br>
+                                    на верхней полке, с бесом под ребром<br>
+                                    не высказать, не выразить пером<br>
+                                    всё то, чем этот бес меня морочил
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 7 -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>Пил водку я и прочие напитки</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    Пил водку я и прочие напитки<br>
+                                    то для смягченья ежедневной пытки<br>
+                                    то для её сугубого продления<br>
+                                    на выходе ловя стихотворения<br>
+                                    стишок, в мозгу застрявший, как заноза<br>
+                                    рождал эффект глубокого психоза<br>
+                                    и я в белогорячечном бреду<br>
+                                    искал себя и думал, что найду<br><br>
+                                    И я нашёл. И очень был не рад<br>
+                                    попавши в ад, где жил какой-то гад<br>
+                                    с какой-то обезумевшею рожей<br>
+                                    мы, как две капли, были с ним похожи.<br>
+                                    и я был — я, и он был тоже — я<br>
+                                    и жизнь его была — как жизнь моя.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 8: Так ты любил Саратов? -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>Так ты любил Саратов? — Ну ещё бы!</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    Так ты любил Саратов? — Ну ещё бы!<br>
+                                    Се — дым купечества, родимые трущобы<br>
+                                    и лапы лип и Глебучев овраг<br>
+                                    возвышенности, склоны, зелень лета<br>
+                                    двор на Садовой… эта песня спета<br>
+                                    и как туда приехать? — Да никак.<br><br>
+                                    Дома и горы — словно стали ниже<br>
+                                    на фоне новых «вышек». И не дышит<br>
+                                    пространство улиц, скверов, площадей<br>
+                                    мне некуда бежать от новостроя<br>
+                                    и сердце будто полое, пустое<br>
+                                    ничто не греет больше, хоть убей<br><br>
+                                    Тут Город был. Он весь перелопачен.<br>
+                                    Он провалился в бездну и исчез.<br>
+                                    И старым именем зачем-то обозначен<br>
+                                    Губернский незнакомый город С.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 9: Снег выпал -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>Снег выпал. С ним была плутовка такова</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    Снег выпал. С ним была плутовка такова —<br>
+                                    Сбежала осень, сделав финт ушами<br>
+                                    снег лёг на землю невесомой шалью<br>
+                                    Зима вступила временно в права<br>
+                                    Я радуюсь зиме. Горячим чаем<br>
+                                    Её приход (пусть временный) встречаю<br>
+                                    И гостье рад — быть может, что не зря,<br>
+                                    Надеясь, что мороз прочистит горло<br>
+                                    Которое, как той вороне, спёрло<br>
+                                    От воздуха сырого ноября.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 10: Мы полетим, мы поплывём -->
+                        <div class="poem-card">
+                            <div class="poem-header">
+                                <span>Мы полетим, мы поплывём</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="poem-content">
+                                <div class="poem-content-inner">
+                                    Мы полетим, мы поплывём<br>
+                                    не знаю как, когда? —<br>
+                                    но виден неба окоём<br>
+                                    но плещется вода —<br><br>
+                                    почти у самых наших ног —<br>
+                                    реки безбрежна даль<br>
+                                    блестит немыслимый поток<br>
+                                    как ртуть, как медь, как сталь<br><br>
+                                    И душ возня и толчея<br>
+                                    в толпе такой густой! —<br>
+                                    «Кто тут последний? Буду я —<br>
+                                    За вами» — «ладно, стой»<br><br>
+                                    А старый лодочник ворчит:<br>
+                                    «Намазан мёдом путь?<br>
+                                    Что за наплыв такой в ночи?<br>
+                                    не сесть, ни отдохнуть.<br><br>
+                                    Вас — много, но один я здесь —<br>
+                                    вози вас, только знай,<br>
+                                    И всякий зайцем хочет влезть!<br>
+                                    Я что вам, Дед Мазай?»<br><br>
+                                    Тут — просыпаюсь. Странный сон<br>
+                                    растаял в свете дня.<br>
+                                    Прощай, Река, прости, Харон.<br>
+                                    Плывите без меня.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Место проведения -->
+    <section id="location" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Место встречи</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="p-4 rounded-4 bg-white h-100 shadow-sm">
+                        <h3 class="mb-3">Пробка, Гоголя 55</h3>
+                        <p>Уютное арт-пространство в центре Саратова, где рождается магия живого звука и поэзии. Отличная акустика, душевная атмосфера.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i> Вход свободный для всех</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i> Начало в 18:00 (рекомендуем быть заранее)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i> Будет работать книжная лавка</li>
+                        </ul>
+                        <div class="mt-4">
+                            <h5>Как добраться:</h5>
+                            <p>Троллейбусы / маршрутки до остановки «Улица Вольская» или «Театральная площадь». Пешком 7 минут. Точный адрес: г. Саратов, ул. Гоголя, 55.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="rounded-4 overflow-hidden shadow h-100">
+                        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae90d8ed9275bd5b09dd6784320d69bf70361537552e95d110079f3ce76a98cc1&amp;source=constructor" width="100%" height="100%" class="venue-map" style="min-height: 320px;" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer text-center">
+        <div class="container">
+            <div class="contact-links-footer mb-3">
+                <a href="https://vk.com/id14323754" target="_blank"><i class="bi bi-vk"></i> Умка</a>
+                <a href="https://vk.com/id22083285" target="_blank"><i class="bi bi-vk"></i> Таюшев</a>
+            </div>
+            <p class="mb-0">© 2026 Концерт в Саратове</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Музыкальный плеер
+        const audioPlayer = document.getElementById('audio-player');
+        const nowPlayingSpan = document.getElementById('now-playing');
+        const trackItems = document.querySelectorAll('.track-item');
+        
+        function playTrack(trackElement) {
+            const src = trackElement.getAttribute('data-src');
+            const trackName = trackElement.textContent.trim();
+            if (src && src !== '') {
+                audioPlayer.src = src;
+                nowPlayingSpan.innerHTML = 'Сейчас играет: ' + trackName;
+                audioPlayer.play().catch(e => {
+                    nowPlayingSpan.innerHTML = trackName + ' (нажмите play)';
+                });
+                trackItems.forEach(item => item.classList.remove('active'));
+                trackElement.classList.add('active');
+            } else {
+                nowPlayingSpan.innerHTML = 'Трек временно недоступен';
+            }
+        }
+        
+        trackItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                playTrack(this);
+            });
+        });
+        
+        audioPlayer.addEventListener('ended', () => {
+            trackItems.forEach(item => item.classList.remove('active'));
+            nowPlayingSpan.innerHTML = 'Выберите трек';
+        });
+        
+        // Раскрытие стихов
+        const poemCards = document.querySelectorAll('.poem-card');
+        
+        function togglePoem(card) {
+            card.classList.toggle('active-poem');
+        }
+        
+        poemCards.forEach(card => {
+            const header = card.querySelector('.poem-header');
+            header.addEventListener('click', (e) => {
+                e.stopPropagation();
+                togglePoem(card);
+            });
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                const targetElem = document.querySelector(href);
+                if (targetElem) {
+                    e.preventDefault();
+                    const offsetTop = targetElem.offsetTop - 80;
+                    window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                }
+            });
+        });
+        
+        window.addEventListener('load', () => {
+            audioPlayer.src = '';
+            nowPlayingSpan.innerHTML = 'Выберите трек';
+        });
+    </script>
+</body>
+</html>
